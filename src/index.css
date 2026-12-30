@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-deep-void: #050914;
+  --color-electric-blue: #006eff;
+  --color-bright-blue: #00a6ff;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-body: "Ubuntu", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+:root,
+[data-theme="neon"] {
+  --surface: #050914;
+  --surface-container-lowest: #070c1a;
+  --surface-container-low: #0b1124;
+  --surface-container: #0f172e;
+  --surface-container-high: #162140;
+  --surface-container-highest: #1e2b52;
+  --on-surface: #dee2f3;
+  --on-surface-variant: #c2c6d8;
+  --outline: #8c90a1;
+  --outline-variant: #23355e;
+  --electric-blue: #006eff;
+  --bright-blue: #00a6ff;
+  --deep-void: #050914;
+  --success: #4edea3;
+  --warning: #ffb95f;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --glow-accent: rgba(0, 166, 255, 0.22);
+  --glow-cta: rgba(0, 166, 255, 0.45);
+  --glow-cta-hover: rgba(0, 166, 255, 0.72);
+  --glow-hero: rgba(0, 110, 255, 0.14);
+}
+
+[data-theme="stealth"] {
+  --surface: #060d20;
+  --surface-container-lowest: #081229;
+  --surface-container-low: #0c1a38;
+  --surface-container: #11234a;
+  --surface-container-high: #173063;
+  --surface-container-highest: #203d78;
+  --on-surface: #e6eeff;
+  --on-surface-variant: #b8c9ee;
+  --outline: #7c93c4;
+  --outline-variant: #294680;
+  --electric-blue: #007bff;
+  --bright-blue: #38b6ff;
+  --deep-void: #040a18;
+  --success: #4edea3;
+  --warning: #ffb95f;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --glow-accent: rgba(56, 182, 255, 0.28);
+  --glow-cta: rgba(0, 123, 255, 0.52);
+  --glow-cta-hover: rgba(56, 182, 255, 0.8);
+  --glow-hero: rgba(0, 123, 255, 0.2);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+.neon-ring {
+  transition: stroke-dashoffset 550ms cubic-bezier(0.2, 0, 0, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bar-fill {
+  transition: transform 450ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-ring,
+  .bar-fill {
+    transition: none;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-container-lowest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-container-highest);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline-variant);
+}
+
+.window-drag {
+  -webkit-app-region: drag;
+}
+
+.window-no-drag {
+  -webkit-app-region: no-drag;
+}
